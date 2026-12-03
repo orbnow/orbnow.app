@@ -1,18 +1,11 @@
-# Orbnow Landing Page
+# orbnow.app
 
-## Files
-- `index.html`
-- `styles.css`
-- `assets/orbnow-logo.jpg`
+GitHub Pages で公開しているサイト。**main に push すると公開される。**
 
-## GitHub Pages usage
-Upload these files to your GitHub Pages repository root (or a folder served by Pages).
+- `index.html` トップ
+- `invite/index.html` 招待と投稿のリンクのページ(`/invite/` と `/invite/?code=投稿ID`)
+- `404.html` `/invite/コード` の形など、ほかの道で来た人
+- `assets/` 絵はアプリのリポジトリの `tools/brand/site.swift` で書き出す
+- `.well-known/apple-app-site-association` `/invite/*` をアプリで開く
 
-## Replace the App Store link
-Open `index.html` and replace:
-
-```html
-https://example.com
-```
-
-with your real App Store URL.
+`styles.css` を変えたら、3つの HTML の `?v=` も変える。
