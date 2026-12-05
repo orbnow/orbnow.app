@@ -17,15 +17,17 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261203" />
+  <link rel="stylesheet" href="/styles.css?v=20261205" />
 </head>
 <body>
   <main class="page">
-    <img class="ring" src="/assets/orbnow-ring.jpg" width="900" height="900" alt="" />
-    <img class="wordmark" src="/assets/orbnow-wordmark.svg" width="148" height="32" alt="Orbnow" />
-    <h1 class="title">A little beauty on Earth.<br />A kind word in return.</h1>
-    <p class="note">Film what’s in front of you. Anyone in the world can see it on Earth for an hour.</p>
-    <a class="button" href="https://apps.apple.com/us/app/orbnow/id6761145772" id="openOrbnowBtn">Open Orbnow</a>
+    <div class="art"><img src="/assets/orbnow-earth.jpg" width="1170" height="1300" alt="" /></div>
+    <div class="body">
+      <img class="wordmark" src="/assets/orbnow-wordmark.svg" width="148" height="32" alt="Orbnow" />
+      <h1 class="title">A little beauty on Earth.<br />A kind word in return.</h1>
+      <p class="note">Film what’s in front of you. Anyone in the world can see it on Earth for an hour.</p>
+      <a class="button" href="https://apps.apple.com/us/app/orbnow/id6761145772" id="openOrbnowBtn">Get Orbnow</a>
+    </div>
   </main>
 
   <script>
@@ -47,6 +49,11 @@
     }
 
     return null;
+  }
+
+  // ふだんは Get(App Store へ)。投稿のリンクで来た人だけ Open(アプリを開いてみて、無ければ App Store)。
+  if (openBtn && inviteCodeFromPath()) {
+    openBtn.textContent = "Open Orbnow";
   }
 
   if (openBtn) {

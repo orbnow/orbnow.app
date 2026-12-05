@@ -1,4 +1,4 @@
-/* アプリと同じ: 黒い宇宙・日の出の輪・Optima(2026-12-03)。Optima の無い端末では近い書体になる。 */
+/* アプリと同じ: 黒い宇宙・地球・Optima(2026-12-03・輪の絵は 12-05 に地球と投稿の絵へ)。Optima の無い端末では近い書体になる。 */
 :root {
   --text: rgba(255, 255, 255, 0.92);
   --soft: rgba(255, 255, 255, 0.64);
@@ -28,29 +28,65 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 24px 24px 40px;
+  padding: 0 0 40px;
   text-align: center;
 }
 
-/* 輪の絵は黒地。screen で重ねて、まわりの星を四角く隠さない。 */
-.ring {
+/* 一番上に地球と投稿と言葉の絵(カードの絵と同じ材料・2026-12-05)。アプリの1枚目と同じで、地球が主役・言葉は下。
+   背の低い画面ではボタンが下へ押し出されないよう、絵の下を切る(下は黒へ消えていくので切れ目は見えない)。 */
+.art {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.art img {
   display: block;
-  width: min(440px, 100%);
-  height: auto;
-  mix-blend-mode: screen;
+  width: 100%;
+  height: min(calc(min(100vw, 560px) * 1.111), 56vh);
+  height: min(calc(min(100vw, 560px) * 1.111), 56svh);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000 88%);
+}
+
+/* 広い画面では絵の左右も黒へ消す(切れ目を見せない)。 */
+@media (min-width: 561px) {
+  .art {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 88%, transparent);
+  }
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -34px;
+  padding: 0 24px;
 }
 
 .wordmark {
   display: block;
   width: 148px;
   height: auto;
-  margin-top: -36px;
   opacity: 0.92;
 }
 
 .title {
-  margin: 44px 0 0;
+  margin: 26px 0 0;
   font-size: clamp(1.55rem, 6.4vw, 2.1rem);
   font-weight: 400;
   line-height: 1.3;
@@ -59,7 +95,7 @@ body {
 
 .note {
   max-width: 24em;
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   font-size: 1.05rem;
   line-height: 1.5;
   color: var(--soft);
@@ -71,7 +107,7 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 54px;
-  margin-top: 36px;
+  margin-top: 32px;
   padding: 0 40px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
