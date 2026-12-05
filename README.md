@@ -9,3 +9,6 @@ GitHub Pages で公開しているサイト。**main に push すると公開さ
 - `.well-known/apple-app-site-association` `/invite/*` をアプリで開く
 
 `styles.css` を変えたら、3つの HTML の `?v=` も変える。
+
+リンクのカード(絵 orbnow-share.jpg・題・説明)を変えたら、`og:image` の `?v=` を変え、アプリが送る URL の版
+(アプリのリポジトリの `OrbnowLink.inviteCardVersion`)も 1 上げる。LINE は同じ URL に古いカードを出し続けるため。
